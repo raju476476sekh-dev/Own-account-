@@ -44,6 +44,8 @@ function run(u, me, boss, auth, Au, db, F, A) {
   const last = new Map(), localSave = save, drawBase = draw;
   let seeded = false, metaLast = '', metaReady = false;
   S.name = me; S.log = [];
+  const PK = 'hisabPhoto_' + u.uid;
+  try { S.photo = localStorage.getItem(PK) || S.photo; } catch (e) {}
   const fail = () => { note('সেভ হয়নি: অনুমতি বা rules দেখুন।'); drawBase(); };
   const put = x => F.setDoc(F.doc(db, 'tx', String(x.id)), x).catch(fail);
   const meta = () => ({ cats: S.cats, budget: S.budget, members: S.members, app: S.app });
@@ -57,6 +59,7 @@ function run(u, me, boss, auth, Au, db, F, A) {
     for (const k of [...last.keys()]) if (!ids.has(k)) { last.delete(k); F.deleteDoc(F.doc(db, 'tx', k)).catch(fail); }
     const m = JSON.stringify(meta());
     if (boss && metaReady && m !== metaLast) { metaLast = m; F.setDoc(F.doc(db, 'meta', 'main'), meta()).catch(fail); }
+    try { if (S.photo) localStorage.setItem(PK, S.photo); } catch (e) {}
     localSave();
   };
   draw = () => {

@@ -79,7 +79,7 @@ const now=S.tx.filter(x=>x.d.startsWith(month(0))),i=sum(now,'in'),o=sum(now,'ou
 if(tab==='home'){
 const m=S.tx.filter(x=>x.d.startsWith(sel)),mi=sum(m,'in'),mo=sum(m,'out'),bal=mi-mo-sum(m,'sav'),fam=m.filter(x=>x.t==='out'&&(x.c==='পরিবার'||x.c==='বাড়িতে রিচার্জ')).reduce((s,x)=>s+x.a,0);
 const card=(c,l,v)=>`<div class="box tint ${c}">${l}<b>${tk(v)}</b></div>`;
-h+=`<h1>স্বাগতম${S.name?', '+esc(S.name):''}</h1><input type="month" id="mon" value="${sel}" aria-label="মাস"><p class="mut">এই মাসের আর্থিক অবস্থা দেখুন</p><div class="g">${card('in','মোট আয়',mi)}${card('out','মোট ব্যয়',mo)}${card(bal<0?'out':'in','নিট ব্যালেন্স',bal)}${card('fam','পরিবারে অবদান',fam)}</div>
+h+=`<h1>স্বাগতম${S.name?', '+esc(S.name):''}</h1><input type="month" id="mon" value="${sel}" aria-label="মাস"><p class="mut">এই মাসের আর্থিক অবস্থা দেখুন</p><div class="g">${card('in','মোট আয়',mi)}${card('out','মোট ব্যয়',mo)}${card(bal<0?'out':'in','অবশিষ্ট টাকা',bal)}${card('fam','পরিবারে অবদান',fam)}</div>
 ${S.budget?`<p>চলতি বাজেট: ${tk(o)} / ${tk(S.budget)}</p><div class="bar ${o>S.budget?'out':'in'}"><i style="width:${Math.min(100,o/S.budget*100)}%"></i></div>`:''}
 <h2>দ্রুত অ্যাকশন</h2><div class="quick">${[['data-add="in"','in','＋','আয় যোগ'],['data-add="out"','out','−','ব্যয় যোগ'],['id="member"','fam','👥','সদস্য যোগ'],['id="give"','sav','🎁','অবদান যোগ'],['data-add="sav"','in','▣','জমা']].map(q=>`<button ${q[0]} class="${q[1]}"><i>${q[2]}</i>${q[3]}</button>`).join('')}</div>
 ${S.members.length?`<p>${S.members.map(n=>`<span class="tag">${esc(n)}</span>`).join('')}</p>`:''}<h2>সাম্প্রতিক লেনদেন<button data-tab="all">সব দেখুন</button></h2>${rows(sorted(S.tx).slice(0,6))}`;
